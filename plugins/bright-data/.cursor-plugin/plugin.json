@@ -1,35 +1,27 @@
 {
   "name": "bright-data",
   "displayName": "Bright Data",
-  "version": "0.1.0",
-  "description": "Web search, content extraction, structured data, and browser automation powered by Bright Data's web intelligence platform.",
+  "version": "1.0.0",
+  "description": "Search the live web and read public pages with Bright Data. Pages come back as clean markdown, one at a time or up to five in a single call. Runs on the hosted Bright Data MCP server with browser sign-in, no API key to paste.",
   "author": {
     "name": "Bright Data",
     "email": "support@brightdata.com"
   },
-  "homepage": "https://brightdata.com",
-  "repository": "https://github.com/brightdata/brightdata-mcp",
+  "homepage": "https://docs.brightdata.com/products/mcp-server/overview",
+  "repository": "https://github.com/brightdata/brightdata-cursor-plugin",
   "license": "MIT",
   "logo": "assets/logo.png",
   "keywords": [
+    "web-search",
     "web-scraping",
-    "serp",
-    "proxy",
-    "browser-automation",
-    "web-unlocker",
+    "web-fetch",
+    "search-results",
+    "markdown",
+    "research",
     "mcp",
-    "data-extraction",
     "bright-data"
   ],
   "skills": "./skills/",
   "rules": "./rules/",
-  "commands": [
-    "commands/bd-setup.md",
-    "commands/bd-search.md",
-    "commands/bd-scrape.md",
-    "commands/bd-browser.md",
-    "commands/bd-data.md",
-    "commands/bd-status.md",
-    "commands/bd-code.md"
-  ]
+  "mcpServers": "./mcp.json"
 }

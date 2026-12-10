@@ -5,15 +5,15 @@
     "email": "support@brightdata.com"
   },
   "metadata": {
-    "description": "Bright Data Cursor plugin for web search, scraping, browser automation, and structured data",
-    "version": "0.1.0",
+    "description": "Bright Data plugin: live web search and page reading through the hosted Bright Data MCP server",
+    "version": "1.0.0",
     "pluginRoot": "plugins"
   },
   "plugins": [
     {
       "name": "bright-data",
       "source": "bright-data",
-      "description": "Web search, content extraction, structured data, and browser automation powered by Bright Data's web intelligence platform."
+      "description": "Search the live web and read public pages with Bright Data. Pages come back as clean markdown, one at a time or up to five in a single call. Runs on the hosted Bright Data MCP server with browser sign-in, no API key to paste."
     }
   ]
 }

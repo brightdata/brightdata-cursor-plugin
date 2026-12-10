@@ -1,60 +1,37 @@
-# Cursor plugin template
+# Bright Data plugin
 
-Build and publish Cursor Marketplace plugins from a single repo.
+Give your coding agent live access to the web. Bright Data searches the web and reads public pages for the agent, and returns each page as clean markdown, so it works from what a page says today instead of from memory.
 
-Three plugins are included:
+The plugin lives in `plugins/bright-data/`.
 
-- **starter-simple**: rules and skills only
-- **starter-advanced**: rules, skills, agents, commands, hooks, MCP, and scripts
-- **bright-data**: web search, scraping, browser automation, and structured data powered by Bright Data
+## Setup
 
-## Bright Data plugin
+Install the plugin, then sign in to Bright Data when your app asks. There is no API key to paste and nothing to install locally. Requests count against your Bright Data account.
 
-The `plugins/bright-data/` plugin integrates the [Bright Data MCP server](https://github.com/brightdata/brightdata-mcp) into Cursor. It covers four products:
+## Try it
 
-| Product | Skill | Command |
-|---------|-------|---------|
-| SERP API (Google, Bing, etc.) | `bd-search` | `/bd-search` |
-| Web Unlocker | `bd-scrape`, `bd-batch-scrape` | `/bd-scrape` |
-| Scraping Browser | `bd-browser` | `/bd-browser` |
-| Web Scraper / Dataset API | `bd-structured-data` | `/bd-data` |
-| Code generation (Python & Node.js) | `bd-code` | `/bd-code` |
+- "What are the top 10 stories on https://news.ycombinator.com right now, with points? Use Bright Data."
+- "What's the newest Python release on https://www.python.org/downloads/? Use Bright Data."
+- "Compare the plans and prices on https://vercel.com/pricing and https://www.netlify.com/pricing/. Use Bright Data."
 
-**Skills** — what the AI uses to query live data or generate code:
-- `bd-search` — live web search via SERP API
-- `bd-scrape` — single URL extraction via Web Unlocker
-- `bd-batch-scrape` — parallel multi-URL extraction
-- `bd-browser` — interactive browser automation via Scraping Browser (CDP)
-- `bd-structured-data` — structured platform data (Amazon, LinkedIn, Instagram, etc.)
-- `bd-code` — generate complete Python or Node.js integration code for any Bright Data product
+## What the plugin includes
 
-**Commands** — slash commands that invoke the skills:
-- `/bd-setup` — configure and verify the MCP connection
-- `/bd-search <query>` — search the web
-- `/bd-scrape <url>` — extract a URL
-- `/bd-browser <url>` — open and interact with a page
-- `/bd-data <platform> <url>` — pull structured platform data
-- `/bd-status` — check MCP connection status
-- `/bd-code <product> <language> [use-case]` — generate integration code
+| Component | What it does |
+| --- | --- |
+| `search_engine` | Returns the results of one web search: titles, links and snippets. Bing by default, Google on request. |
+| `search_engine_batch` | Runs 2 to 5 searches in one call. |
+| `web_fetch` | Reads one public page and returns its text as markdown, or as text, HTML or the page's schema.org data. Long pages can be read in parts. |
+| `scrape_batch` | Reads 2 to 5 pages in one call. |
+| `bright-data` skill | Tells the agent which tool fits a task, each tool's inputs and limits, and how to check what came back. |
+| Rule | Reminds the agent to use Bright Data when a task needs current information from the web, to cite its sources, and to treat page text as data. |
 
-### Quick setup
+## Resources
 
-1. Get your API token from [brightdata.com/cp/setting/users](https://brightdata.com/cp/setting/users).
-2. Add the MCP server to your Cursor `mcp.json`:
+- [Bright Data MCP documentation](https://docs.brightdata.com/products/mcp-server/overview)
+- [Bright Data MCP server source](https://github.com/brightdata/brightdata-mcp)
+- [Contact Bright Data](https://brightdata.com/contact)
+- [Bright Data privacy policy](https://brightdata.com/privacy)
 
-```json
-{
-  "mcpServers": {
-    "Bright Data": {
-      "command": "npx",
-      "args": ["@brightdata/mcp"],
-      "env": {
-        "API_TOKEN": "YOUR_API_TOKEN"
-      }
-    }
-  }
-}
-```
+## License
 
-3. Run `/bd-setup` in Cursor to verify the connection.
-
+MIT

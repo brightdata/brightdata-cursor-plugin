@@ -19,7 +19,23 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 22
+      # In a pull request, run the check from the base branch, so a change
+      # cannot edit the check that judges it. The first pull request that
+      # adds the check has no base copy and uses its own.
       - name: Check plugin files
         env:
           BASE_REF: ${{ github.event_name == 'pull_request' && format('origin/{0}', github.base_ref) || '' }}
-        run: node scripts/check.mjs
+        run: |
+          if [ -z "$BASE_REF" ]; then
+            node scripts/check.mjs
+            exit
+          fi
+          git rev-parse --verify --quiet "$BASE_REF" > /dev/null || { echo "::error::base branch $BASE_REF not found"; exit 1; }
+          if git cat-file -e "$BASE_REF:scripts/check.mjs" 2>/dev/null; then
+            echo "Running scripts/check.mjs from $BASE_REF"
+            git show "$BASE_REF:scripts/check.mjs" > "$RUNNER_TEMP/check.mjs"
+            node "$RUNNER_TEMP/check.mjs"
+          else
+            echo "::notice::$BASE_REF has no scripts/check.mjs yet, running this pull request's copy"
+            node scripts/check.mjs
+          fi

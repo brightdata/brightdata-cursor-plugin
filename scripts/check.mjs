@@ -66,7 +66,7 @@ for (const f of docs) {
   if (!fm || !/^description:\s*\S/m.test(fm[1])) fail(`${f}: missing frontmatter with a description`);
   if (f.endsWith("SKILL.md") && fm && !/^name:\s*[a-z0-9-]+\s*$/m.test(fm[1])) fail(`${f}: frontmatter needs a lowercase kebab-case name`);
   for (const m of text.matchAll(/`([a-z][a-z0-9]*(?:_[a-z0-9]+)+)`/g)) {
-    if (!known.has(m[1])) fail(`${f}: names \`${m[1]}\`, which is not a tool of the server. If it is new, add it to TOOLS or INPUT_NAMES in scripts/check.mjs.`);
+    if (!known.has(m[1])) fail(`${f}: names \`${m[1]}\`, which is not a tool of the server. If the server has a new tool, add it to TOOLS or INPUT_NAMES in scripts/check.mjs in its own pull request first.`);
   }
 }
 

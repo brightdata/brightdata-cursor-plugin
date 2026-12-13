@@ -1,7 +1,7 @@
 {
   "name": "bright-data",
   "displayName": "Bright Data",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Search the live web and read public pages with Bright Data. Pages come back as clean markdown, one at a time or up to five in a single call. Runs on the hosted Bright Data MCP server with browser sign-in, no API key to paste.",
   "author": {
     "name": "Bright Data",

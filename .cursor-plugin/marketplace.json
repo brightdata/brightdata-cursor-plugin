@@ -6,7 +6,7 @@
   },
   "metadata": {
     "description": "Bright Data plugin: live web search and page reading through the hosted Bright Data MCP server",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "pluginRoot": "plugins"
   },
   "plugins": [
